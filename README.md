@@ -92,7 +92,7 @@ All commands are driven by [`just`](https://just.systems/). Install it with your
 
 ### Prerequisites
 
-- [`vulnetix`](https://vulnes.is) CLI — installed and on `$PATH`
+- [`vulnesis`](https://vulnes.is) CLI — installed and on `$PATH`
 - [`just`](https://just.systems/) — task runner
 - `bash` 4+
 
@@ -112,7 +112,7 @@ All commands are driven by [`just`](https://just.systems/). Install it with your
 Each script calls:
 
 ```bash
-vulnetix scan --depth 1 --path <repo-dir> --no-remediation --no-exploits
+vulnesis scan --depth 1 --path <repo-dir> --no-remediation --no-exploits
 ```
 
 A repo **passes** when:

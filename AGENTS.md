@@ -4,7 +4,7 @@
 
 This repository is a **test harness for the [Vulnesis](https://vulnes.is) CLI's Software Composition Analysis (SCA) capabilities**.
 
-Each sub-directory contains a minimal, self-contained project that uses a specific package manager or build system manifest format. The goal is to verify that the `vulnetix scan` command can:
+Each sub-directory contains a minimal, self-contained project that uses a specific package manager or build system manifest format. The goal is to verify that the `vulnesis scan` command can:
 
 1. **Detect** the correct manifest file(s) in a project directory.
 2. **Analyse** the project and resolve its dependencies.
@@ -103,7 +103,7 @@ All commands are driven by [`just`](https://just.systems/). Install it with `car
 Each script invokes:
 
 ```bash
-vulnetix scan --depth 1 --path <repo-dir> --no-remediation --no-exploits
+vulnesis scan --depth 1 --path <repo-dir> --no-remediation --no-exploits
 ```
 
 - **`--depth 1`** — limits filesystem traversal to the top level of the repo directory.
@@ -128,6 +128,6 @@ A repo is considered **passing** when the CLI output:
 
 ## Prerequisites
 
-- [`vulnetix`](https://vulnes.is) CLI must be installed and on `$PATH`.
+- [`vulnesis`](https://vulnes.is) CLI must be installed and on `$PATH`.
 - [`just`](https://just.systems/) task runner.
 - `bash` 4+.

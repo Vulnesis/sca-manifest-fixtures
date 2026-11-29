@@ -23,8 +23,8 @@ fi
 printf "${BOLD}=== Scanning: %s (expected direct deps: %d) ===${NC}\n" "$REPO" "$expected"
 echo ""
 
-# Run vulnetix - may exit non-zero on vulnerabilities, so always capture
-output=$(vulnetix scan --depth 3 --path "$dir" --no-remediation --no-exploits 2>&1) || true
+# Run vulnesis - may exit non-zero on vulnerabilities, so always capture
+output=$(vulnesis scan --depth 3 --path "$dir" --no-remediation --no-exploits 2>&1) || true
 
 # Check manifest detected
 if ! echo "$output" | grep -qE "Parsing [0-9]+ detected file"; then

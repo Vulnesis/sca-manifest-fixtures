@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
-# scan-all.sh - Run full vulnetix scan on all repos, verify direct & transitive dependency counts
+# scan-all.sh - Run full vulnesis scan on all repos, verify direct & transitive dependency counts
 #
 # Validation rules per repo:
 #   1. Manifest detected
 #   2. Direct dependency count == expected (from expected-counts.sh)
 #   3. Scanned package count > direct dependency count (lock file picked up transitive deps)
 
-# Don't use set -e: vulnetix returns non-zero when vulnerabilities are found
+# Don't use set -e: vulnesis returns non-zero when vulnerabilities are found
 
 PASS=0
 FAIL=0
@@ -33,7 +33,7 @@ for dir in "$SCRIPT_DIR"/../*/; do
 
     expected=${EXPECTED[$name]:-0}
 
-    output=$(vulnetix scan --depth 3 --path "$dir" --no-remediation --no-exploits 2>&1) || true
+    output=$(vulnesis scan --depth 3 --path "$dir" --no-remediation --no-exploits 2>&1) || true
 
     # Check manifest detected
     if ! echo "$output" | grep -qE "Parsing [0-9]+ detected file"; then

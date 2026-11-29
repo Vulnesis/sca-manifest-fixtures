@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# check-all.sh - Run vulnetix scan on all repos, report detection + scanning status
+# check-all.sh - Run vulnesis scan on all repos, report detection + scanning status
 
 passed=0
 detected_unsup=0
@@ -18,7 +18,7 @@ for dir in "$SCRIPT_DIR"/../*/; do
     # Skip the scripts directory
     if [ "$name" = "scripts" ]; then continue; fi
 
-    output=$(vulnetix scan --depth 3 --path "$dir" --no-remediation --no-exploits 2>&1)
+    output=$(vulnesis scan --depth 3 --path "$dir" --no-remediation --no-exploits 2>&1)
 
     if echo "$output" | grep -qE "Parsing [0-9]+ detected file"; then
         pkgs="$(echo "$output" | scanned_count) packages"

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# scan-supported.sh - Run real vulnetix scan only on repos it can actually detect + resolve
+# scan-supported.sh - Run real vulnesis scan only on repos it can actually detect + resolve
 # Validates: manifest detected, direct dep count matches expected, transitive deps >= direct
 
 set -euo pipefail
@@ -17,7 +17,7 @@ YELLOW='\033[33m'
 BOLD='\033[1m'
 NC='\033[0m'
 
-# Repo directories that vulnetix actually supports (reached the manifest-parsing phase)
+# Repo directories that vulnesis actually supports (reached the manifest-parsing phase)
 SUPPORTED_REPOS=(
     python-requirements
     python-pipenv-lock
@@ -41,7 +41,7 @@ for repo in "${SUPPORTED_REPOS[@]}"; do
     dir="$SCRIPT_DIR/../$repo"
     expected=${EXPECTED[$repo]:-5}
 
-    output=$(vulnetix scan --depth 3 --path "$dir" --no-remediation --no-exploits 2>&1) || true
+    output=$(vulnesis scan --depth 3 --path "$dir" --no-remediation --no-exploits 2>&1) || true
 
     if ! echo "$output" | grep -qE "Parsing [0-9]+ detected file"; then
         printf "%-35s %8d %8s ${RED}%s${NC}\n" "$repo" "$expected" "—" "NOT DETECTED"
